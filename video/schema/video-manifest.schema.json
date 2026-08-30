@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KSBio Video Manifest",
+  "type": "object",
+  "required": ["video_id", "revision", "status", "objective", "source_truth", "runtime", "shots", "previs", "production_policy", "gates"],
+  "properties": {
+    "video_id": {"type": "string", "minLength": 1},
+    "revision": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["draft", "preflight_failed", "previs_ready", "production_ready", "in_production", "final_qa", "published"]},
+    "objective": {
+      "type": "object",
+      "required": ["audience", "primary_message", "conversion_goal"],
+      "properties": {
+        "audience": {"type": "string", "minLength": 1},
+        "primary_message": {"type": "string", "minLength": 1},
+        "conversion_goal": {"type": "string", "minLength": 1},
+        "benchmark_reference": {"type": "string"}
+      }
+    },
+    "source_truth": {
+      "type": "object",
+      "required": ["product_identity", "approved_claims", "prohibited_claims", "exact_packaging_required"],
+      "properties": {
+        "notion_page": {"type": "string"},
+        "product_identity": {"type": "string", "minLength": 1},
+        "approved_claims": {"type": "array", "items": {"type": "string"}},
+        "prohibited_claims": {"type": "array", "items": {"type": "string"}},
+        "exact_packaging_required": {"type": "boolean"},
+        "exact_packaging_asset": {"type": "string"}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["target_seconds", "aspect_ratio", "output_resolution"],
+      "properties": {
+        "target_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "narration_seconds": {"type": "number", "minimum": 0},
+        "aspect_ratio": {"type": "string"},
+        "output_resolution": {"type": "string"}
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "start", "end", "purpose", "visual_event", "acceptance"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "start": {"type": "number", "minimum": 0},
+          "end": {"type": "number", "exclusiveMinimum": 0},
+          "purpose": {"type": "string", "minLength": 1},
+          "visual_event": {"type": "string", "minLength": 1},
+          "transition_from_previous": {"type": "string"},
+          "allowed_visuals": {"type": "array", "items": {"type": "string"}},
+          "forbidden_visuals": {"type": "array", "items": {"type": "string"}},
+          "method": {"enum": ["placeholder", "real_asset", "deterministic_graphics", "fal", "other"]},
+          "max_attempts": {"type": "integer", "minimum": 0},
+          "acceptance": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+        }
+      }
+    },
+    "previs": {
+      "type": "object",
+      "required": ["full_runtime_rendered", "narration_synced", "benchmark_reviewed", "approved"],
+      "properties": {
+        "path": {"type": "string"},
+        "full_runtime_rendered": {"type": "boolean"},
+        "narration_synced": {"type": "boolean"},
+        "benchmark_reviewed": {"type": "boolean"},
+        "approved": {"type": "boolean"}
+      }
+    },
+    "production_policy": {
+      "type": "object",
+      "required": ["paid_generation_locked_until_previs_passes", "exact_packaging_may_be_generated", "renderer_fallback_required"],
+      "properties": {
+        "paid_generation_locked_until_previs_passes": {"const": true},
+        "exact_packaging_may_be_generated": {"const": false},
+        "renderer_fallback_required": {"const": true}
+      }
+    },
+    "gates": {"type": "object"}
+  }
+}
