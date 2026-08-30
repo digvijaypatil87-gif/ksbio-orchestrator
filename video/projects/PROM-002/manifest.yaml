@@ -1,0 +1,160 @@
+video_id: PROM-002
+revision: 1
+status: preflight_failed
+
+objective:
+  audience: "Maharashtra farmer"
+  primary_message: "Explain PROM specifically and credibly, then present KSBio PROM as the product solution."
+  conversion_goal: "Create a premium, trustworthy product-information ad that can outperform the reference benchmark."
+  benchmark_reference: "Reference film used in current KSBio video workflow"
+
+source_truth:
+  notion_page: "Video 002 — PROM"
+  product_identity: "KSBio PROM"
+  approved_claims:
+    - "Use only claims explicitly approved in the KSBio source-of-truth/Notion package."
+  prohibited_claims:
+    - "Do not imply direct glowing nutrient delivery or absorption into roots unless explicitly supported and approved."
+    - "Do not imply instant crop transformation or efficacy beyond approved claims."
+  exact_packaging_required: true
+  exact_packaging_asset: "REQUIRED_REAL_PROM_PACK_ASSET"
+
+runtime:
+  target_seconds: 51
+  narration_seconds: 0
+  aspect_ratio: "9:16"
+  output_resolution: "1080x1920"
+
+quality_targets:
+  min_visual_events_per_20s: 5
+  benchmark_must_be_beaten_on:
+    - factual_accuracy
+    - information_density
+    - visual_event_density
+    - continuity
+    - product_presentation
+    - selling_power
+
+beats:
+  - id: B01
+    purpose: "Establish crop and soil journey"
+  - id: B02
+    purpose: "Explain the root-zone/phosphorus context without unsafe mechanism visuals"
+  - id: B03
+    purpose: "Show real PROM granule/application context"
+  - id: B04
+    purpose: "Reveal the exact KSBio PROM pack premiumly"
+  - id: B05
+    purpose: "Complete product information and CTA"
+
+shots:
+  - id: S01
+    start: 0.0
+    end: 2.5
+    purpose: "Enter the soil from crop level"
+    visual_event: "crop-to-soil physical descent"
+    transition_from_previous: "opening journey"
+    allowed_visuals: ["credible crop field", "soil cross-section", "physical camera descent"]
+    forbidden_visuals: ["floating text inside soil", "unapproved nutrient effects"]
+    method: placeholder
+    max_attempts: 0
+    acceptance: ["physical journey is clear", "soil feels credible", "creates continuity into root macro"]
+
+  - id: S02
+    start: 2.5
+    end: 5.0
+    purpose: "Establish active root-zone macro"
+    visual_event: "soil cross-section to root macro"
+    transition_from_previous: "continue camera movement into roots"
+    allowed_visuals: ["credible roots", "soil particles", "root-zone macro"]
+    forbidden_visuals: ["golden nutrient flow entering roots", "instant root growth", "glowing absorption"]
+    method: placeholder
+    max_attempts: 0
+    acceptance: ["root anatomy is credible", "no unsafe mechanism implication", "transition is physically connected"]
+
+  - id: S03
+    start: 5.0
+    end: 7.5
+    purpose: "Explain phosphorus/PROM context safely"
+    visual_event: "root macro gains restrained explanatory graphics"
+    transition_from_previous: "overlay explanation on same root-zone world"
+    allowed_visuals: ["restrained deterministic labels", "root-zone context", "PROM granule association"]
+    forbidden_visuals: ["glowing phosphorus travelling into root tissue", "instant absorption animation", "unsupported biochemical mechanism"]
+    method: deterministic_graphics
+    max_attempts: 0
+    acceptance: ["visual says no more than approved claim", "readable on mobile", "does not look like fantasy science"]
+
+  - id: S04
+    start: 7.5
+    end: 10.5
+    purpose: "Show real PROM granule character"
+    visual_event: "tactile granule macro in hand/soil"
+    transition_from_previous: "match cut from soil/root texture to granule texture"
+    allowed_visuals: ["small brown cylindrical pellets", "credible hand", "soil/application context"]
+    forbidden_visuals: ["generic powder", "random fertilizer crystals", "incorrect granule form"]
+    method: placeholder
+    max_attempts: 0
+    acceptance: ["granules retain correct visual character", "tactile and credible", "premium macro framing"]
+
+  - id: S05
+    start: 10.5
+    end: 13.5
+    purpose: "Human/application reset"
+    visual_event: "farmer/application context"
+    transition_from_previous: "pull out from granule macro into real application world"
+    allowed_visuals: ["credible farmer", "application context", "farm setting"]
+    forbidden_visuals: ["unsafe application method", "generic stock-like pose with no product relation"]
+    method: placeholder
+    max_attempts: 0
+    acceptance: ["adds a distinct visual world", "application context is understandable", "bridges naturally to pack reveal"]
+
+  - id: S06
+    start: 13.5
+    end: 17.5
+    purpose: "Exact KSBio PROM hero reveal"
+    visual_event: "exact pack enters a moving premium environment"
+    transition_from_previous: "application environment resolves into product hero"
+    allowed_visuals: ["real pack composite", "contact shadow", "light wrap", "foreground occlusion", "parallax"]
+    forbidden_visuals: ["AI-redrawn packaging", "mutated logo/text", "floating pasted-on bag"]
+    method: real_asset
+    max_attempts: 0
+    acceptance: ["exact packaging", "correct perspective", "contact shadow", "light wrap", "motion match", "premium hero framing"]
+
+previs:
+  path: ""
+  full_runtime_rendered: false
+  narration_synced: false
+  benchmark_reviewed: false
+  approved: false
+
+production_policy:
+  paid_generation_locked_until_previs_passes: true
+  exact_packaging_may_be_generated: false
+  renderer_fallback_required: true
+
+gates:
+  G0_source_truth: pending
+  G1_information_architecture: pending
+  G2_visual_architecture: pending
+  G3_semantic_safety: pending
+  G4_full_previs: failed
+  G5_shot_eligibility: pending
+  G6_asset_acceptance: pending
+  G7_final_qa: pending
+
+failure_log:
+  - test: "17.5-second PROM feasibility segment"
+    result: FAIL
+    findings:
+      - "Root-zone motion implied unsafe glowing nutrient delivery."
+      - "Only three major visual events were present where the benchmark used roughly five to six."
+      - "Transitions felt editorial instead of physically connected."
+      - "Exact pack was truthful but hero composite lacked premium integration."
+      - "HyperFrames tooling failed; deterministic fallback succeeded."
+    permanent_rules_added:
+      - "Minimum visual-event-density gate."
+      - "Allowed/forbidden visual-semantics gate."
+      - "Physical transition intent required."
+      - "Exact-pack composite acceptance criteria."
+      - "Renderer fallback required."
+      - "Full deterministic previs required before paid generation."
