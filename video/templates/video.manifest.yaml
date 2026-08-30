@@ -1,0 +1,61 @@
+video_id: ""
+revision: 1
+status: draft
+
+objective:
+  audience: ""
+  primary_message: ""
+  conversion_goal: ""
+  benchmark_reference: ""
+
+source_truth:
+  notion_page: ""
+  product_identity: ""
+  approved_claims: []
+  prohibited_claims: []
+  exact_packaging_required: true
+  exact_packaging_asset: ""
+
+runtime:
+  target_seconds: 0
+  narration_seconds: 0
+  aspect_ratio: "9:16"
+  output_resolution: "1080x1920"
+
+quality_targets:
+  min_visual_events_per_20s: 5
+  benchmark_must_be_beaten_on:
+    - factual_accuracy
+    - information_density
+    - visual_event_density
+    - continuity
+    - product_presentation
+    - selling_power
+
+beats: []
+
+shots: []
+
+previs:
+  path: ""
+  full_runtime_rendered: false
+  narration_synced: false
+  benchmark_reviewed: false
+  approved: false
+
+production_policy:
+  paid_generation_locked_until_previs_passes: true
+  exact_packaging_may_be_generated: false
+  renderer_fallback_required: true
+
+gates:
+  G0_source_truth: pending
+  G1_information_architecture: pending
+  G2_visual_architecture: pending
+  G3_semantic_safety: pending
+  G4_full_previs: pending
+  G5_shot_eligibility: pending
+  G6_asset_acceptance: pending
+  G7_final_qa: pending
+
+failure_log: []
