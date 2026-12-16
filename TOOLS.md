@@ -33,7 +33,7 @@ Things like:
 
 ## n8n (localhost:5678)
 - User: `admin`
-- Password: `ksbio_n8n_2026`
+- Password: `(removed)`
 - API Key: stored in `memory/n8n-api-key.txt`
 - Workflows:
   - `KSBio ETL Pipeline` (gIxkTvOi8O1Jnlgk) — active, daily ETL via FastAPI
@@ -43,12 +43,12 @@ Things like:
   - `ERPNext Health Check` (ce06a4e4-...) — inactive
 
 ## ERPNext (localhost:8081 → container 8000)
-- Admin: `Administrator` / `admin123`
-- API Key: `297d8e3d376107b97613ef1f81974061`
-- API Secret: `ksbio-ffee442f21a4af0f7db68361a09f3ee0`
+- Admin: `Administrator` / `(removed)`
+- API Key: `(removed)`
+- API Secret: `(removed)`
 - Docker: `workspace-ksbio-erpnext_app-1`
 - Site: `erpnext.local`
-- DB: `erpnext_site` / `erpnext` / `erpnext123`
+- DB: `erpnext_site` / `erpnext` / `(removed)`
 - Data: 239 customers, 206 suppliers, 266 items, 79 accounts
 - Company: KSBio
 
